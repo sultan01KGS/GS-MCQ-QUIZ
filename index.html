@@ -1,583 +1,225 @@
-
-body{
-margin:0;
-padding:18px 12px;
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#111827,#312e81,#581c87);
-min-height:100vh;
-color:#1f2937;
-}
-
-.container{
-max-width:520px;
-margin:auto;
-background:white;
-border-radius:22px;
-overflow:hidden;
-box-shadow:0 10px 35px rgba(0,0,0,.35);
-}
-
-.header{
-background:linear-gradient(120deg,#1d4ed8,#7c3aed,#db2777);
-padding:25px 15px;
-text-align:center;
-color:white;
-}
-
-.header h1{
-margin:0;
-font-size:30px;
-letter-spacing:1px;
-}
-
-.team{
-margin-top:12px;
-font-size:25px;
-font-weight:bold;
-background:linear-gradient(90deg,#fff176,#ffb74d,#fff);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
-}
-
-.subtitle{
-font-size:13px;
-margin-top:8px;
-}
-
-.content{padding:22px}
-
-h2{
-color:#312e81;
-margin-top:0;
-}
-
-input:not([type=radio]){
-width:100%;
-padding:14px;
-margin:9px 0;
-border:1px solid #cbd5e1;
-border-radius:10px;
-font-size:16px;
-}
-
-button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:11px;
-background:linear-gradient(90deg,#2563eb,#7c3aed);
-color:white;
-font-size:17px;
-font-weight:bold;
-margin-top:12px;
-cursor:pointer;
-}
-
-button:disabled{
-background:#9ca3af;
-cursor:not-allowed;
-}
-
-.note{
-font-size:13px;
-color:#64748b;
-line-height:1.6;
-}
-
-#otpSection,#motivation,#quiz,#result{
-display:none;
-}
-
-.message{
-font-size:14px;
-color:#dc2626;
-margin-top:12px;
-overflow-wrap:anywhere;
-}
-
-.speech{
-height:300px;
-overflow-y:auto;
-padding:17px;
-background:#f1f5ff;
-border:2px solid #c7d2fe;
-border-radius:13px;
-line-height:1.9;
-font-size:16px;
-}
-
-.speech h3{
-color:#6d28d9;
-text-align:center;
-}
-
-.speech p{
-margin-bottom:15px;
-}
-
-.question{
-padding:16px;
-margin:15px 0;
-background:#f1f5f9;
-border-radius:12px;
-line-height:1.7;
-}
-
-.option{
-display:block;
-padding:8px;
-}
-
-.option input{
-width:auto;
-}
-
-#recaptcha-container{
-margin:12px 0;
-}
-
-.result{
-text-align:center;
-padding:15px;
-background:#f1f5f9;
-border-radius:12px;
-}
-
-.footer{
-text-align:center;
-padding:14px;
-background:#f8fafc;
-font-size:12px;
-color:#64748b;
-}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GS MCQ QUIZ - SULTANI TEAM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px 12px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#111827,#312e81);color:#172033;min-height:100vh}
+.wrap{max-width:760px;margin:20px auto}.card{background:#fff;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 8px 24px #0003}
+h1,h2,h3{text-align:center;margin:8px 0 14px}.brand{color:#6d28d9;font-weight:900;text-align:center;font-size:25px}.motto{text-align:center;color:#475569;margin:8px 0 22px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;background:#4f46e5;color:white;padding:12px 16px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button.secondary{background:#475569}button.danger{background:#dc2626}button.green{background:#15803d}
+.small{font-size:13px;color:#64748b}.hidden{display:none!important}.testrow{border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin:10px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qbox{border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:14px 0}.option{display:block;padding:8px;margin:5px 0;background:#f1f5f9;border-radius:8px}.option input{width:auto;margin:0 8px 0 0}
+.status{padding:10px;border-radius:9px;background:#eef2ff;color:#3730a3;margin:10px 0}.good{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:#64748b}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <section id="registerView" class="card">
+    <h1>GS MCQ QUIZ</h1>
+    <div class="brand">SULTANI TEAM</div>
+    <p class="motto">अपनी मेहनत को अपनी पहचान बनाओ</p>
+    <label>विद्यार्थी का पूरा नाम</label>
+    <input id="studentName" placeholder="अपना असली नाम लिखें" autocomplete="name">
+    <label>मोबाइल नंबर</label>
+    <input id="studentPhone" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" maxlength="10">
+    <button style="width:100%" onclick="registerStudent()">Register</button>
+    <p class="small">रजिस्ट्रेशन के बाद आपको टेस्ट की सूची दिखाई देगी।</p>
+  </section>
 
-<div class="container">
+  <section id="studentView" class="card hidden">
+    <div class="topline"><h2>आपके टेस्ट</h2><button class="secondary" onclick="studentLogout()">Logout</button></div>
+    <p id="studentWelcome" class="status"></p>
+    <div id="studentTests"></div>
+    <h3>मेरे परिणाम</h3><div id="myResults" class="small">लोड हो रहे हैं...</div>
+  </section>
 
-<div class="header">
-<h1>GS MCQ QUIZ</h1>
-<div class="team">SULTANI TEAM</div>
-<div class="subtitle">ज्ञान • मेहनत • सफलता 🏆</div>
+  <section id="quizView" class="card hidden">
+    <div class="topline"><button class="secondary" onclick="backToTests()">← वापस</button><span id="quizTitle" class="muted"></span></div>
+    <div id="quizQuestions"></div>
+    <button style="width:100%" onclick="submitTest()">टेस्ट जमा करें</button>
+  </section>
+
+  <section id="adminLoginView" class="card hidden">
+    <h2>Admin Login</h2>
+    <label>Admin Email</label><input id="adminEmail" type="email" value="ansarifaheembmn@gmail.com">
+    <label>Password</label><input id="adminPassword" type="password" placeholder="Firebase Admin password">
+    <button style="width:100%" onclick="adminLogin()">Login</button>
+    <p class="small">Admin panel केवल अधिकृत ईमेल से खुलेगा।</p>
+  </section>
+
+  <section id="adminView" class="card hidden">
+    <div class="topline"><h2>Admin Panel</h2><button class="secondary" onclick="adminLogout()">Logout</button></div>
+    <div class="status good">Admin login सफल</div>
+    <h3>नया टेस्ट बनाएँ</h3>
+    <label>Test का नाम</label><input id="newTestTitle" placeholder="जैसे History Test 1">
+    <label>Subject</label>
+    <select id="newTestSubject"><option>History</option><option>Geography</option><option>Polity</option><option>General Science</option><option>Other</option></select>
+    <div id="questionBuilder"></div>
+    <button class="secondary" onclick="addQuestionEditor()">+ सवाल जोड़ें</button>
+    <button class="green" onclick="publishTest()">Publish Test</button>
+    <h3>सभी टेस्ट</h3><div id="adminTests"></div>
+    <h3>विद्यार्थियों की जानकारी</h3><div id="adminStudents">लोड हो रहा है...</div>
+    <h3>सभी टेस्ट परिणाम</h3><div id="adminResults">लोड हो रहे हैं...</div>
+  </section>
+  <div id="message" class="small" style="color:white;text-align:center"></div>
 </div>
-
-<div class="content">
-
-<!-- REGISTRATION -->
-
-<div id="registration">
-
-<h2>👨‍🎓 विद्यार्थी पंजीकरण</h2>
-
-<input id="studentName"
-type="text"
-placeholder="अपना पूरा असली नाम लिखें">
-
-<input id="phone"
-type="tel"
-inputmode="numeric"
-maxlength="10"
-placeholder="10 अंकों का मोबाइल नंबर">
-
-<div id="recaptcha-container"></div>
-
-<button id="sendBtn" onclick="sendOTP()">
-📩 OTP भेजें
-</button>
-
-<p class="note">
-अपना सही मोबाइल नंबर दर्ज करें। OTP सत्यापन के बाद ही टेस्ट शुरू होगा।
-</p>
-
-</div>
-
-<!-- OTP -->
-
-<div id="otpSection">
-
-<h2>🔐 मोबाइल OTP सत्यापन</h2>
-
-<input id="otp"
-type="text"
-inputmode="numeric"
-maxlength="6"
-placeholder="6 अंकों का OTP दर्ज करें">
-
-<button id="verifyBtn" onclick="verifyOTP()">
-✅ OTP सत्यापित करें
-</button>
-
-</div>
-
-<p id="message" class="message"></p>
-
-<!-- MOTIVATION -->
-
-<div id="motivation">
-
-<h2>🔥 सफलता का संकल्प</h2>
-
-<div class="speech" id="speech">
-
-<h3>🌟 उठो, जागो और अपने लक्ष्य को हासिल करो! 🌟</h3>
-
-<p>
-प्रिय विद्यार्थी,
-</p>
-
-<p>
-आज तुम यहाँ केवल एक टेस्ट देने नहीं आए हो, बल्कि अपने सपनों की ओर एक कदम बढ़ाने आए हो। याद रखना, दुनिया में कोई भी सफलता बिना मेहनत के नहीं मिलती। 🏆
-</p>
-
-<p>
-💪 तुम्हारे अंदर वह ताकत है जो तुम्हें अपनी मंजिल तक पहुँचा सकती है। बस जरूरत है खुद पर विश्वास रखने की और लगातार मेहनत करने की।
-</p>
-
-<p>
-🔥 हो सकता है आज तुम्हें कुछ सवालों के जवाब न पता हों। हो सकता है तुम्हें कम अंक मिलें। लेकिन हार मान लेना कभी भी समाधान नहीं है। गलतियाँ तुम्हें कमजोर नहीं बनातीं, बल्कि सीखने का मौका देती हैं।
-</p>
-
-<p>
-📚 हर दिन कुछ नया सीखो। अपनी गलतियों को सुधारो। अपने समय की कीमत समझो और अपने लक्ष्य को कभी मत भूलो।
-</p>
-
-<p>
-याद रखना:
-</p>
-
-<p>
-✨ सपने देखने वाले बहुत होते हैं, लेकिन उन्हें पूरा वही करते हैं जो कठिन परिस्थितियों में भी मेहनत करना नहीं छोड़ते।
-</p>
-
-<p>
-🔥 तुम्हारी आज की मेहनत ही तुम्हारे आने वाले कल की पहचान बनेगी।
-</p>
-
-<p>
-अपने माता-पिता के सपनों, अपने परिवार की उम्मीदों और अपने भविष्य को याद रखो। तुम्हारी मेहनत एक दिन जरूर रंग लाएगी।
-</p>
-
-<p>
-❤️ खुद पर भरोसा रखो। ईमानदारी से टेस्ट दो। किसी दूसरे की नकल मत करो। अपनी असली क्षमता को पहचानो।
-</p>
-
-<h3>🚀 अब समय है अपनी प्रतिभा दिखाने का!</h3>
-
-<p>
-<strong>तुम कर सकते हो, तुम जरूर करोगे!</strong> 💯
-</p>
-
-<p style="text-align:center">
-<strong>शुभकामनाएँ! SULTANI TEAM 🏆</strong>
-</p>
-
-</div>
-
-<p class="note" id="readStatus">
-📖 पूरी प्रेरणादायक स्पीच पढ़ने के लिए नीचे तक स्क्रॉल करें।
-</p>
-
-<button id="nextBtn" disabled onclick="startQuiz()">
-अभी स्पीच पूरी पढ़ें 👆
-</button>
-
-</div>
-
-<!-- QUIZ -->
-
-<div id="quiz">
-
-<h2>📝 आपका GS टेस्ट शुरू हो गया है!</h2>
-
-<h3 id="welcome"></h3>
-
-<div id="questions"></div>
-
-<button onclick="submitQuiz()">टेस्ट जमा करें</button>
-
-</div>
-
-<!-- RESULT -->
-
-<div id="result">
-
-<h2>🏆 आपका परिणाम</h2>
-
-<div class="result">
-<h3 id="score"></h3>
-<div id="answers"></div>
-</div>
-
-<button onclick="location.reload()">दोबारा टेस्ट दें</button>
-
-</div>
-
-</div>
-
-<div class="footer">
-© SULTANI TEAM | GS MCQ QUIZ
-</div>
-
-</div>
-
-<!-- FIREBASE -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-
-// FIREBASE CONFIG
-
 const firebaseConfig = {
-apiKey: "AIzaSyC5crwUZGFDLMjz6Xo642Zrqexg5A8ExWI",
-authDomain: "gs-mcq-quiz.firebaseapp.com",
-projectId: "gs-mcq-quiz",
-storageBucket: "gs-mcq-quiz.firebasestorage.app",
-messagingSenderId: "748571676937",
-appId: "1:748571676937:web:a0f108d0db3be40a27c3d8",
-measurementId: "G-MJJTCKEYE3"
+  apiKey: "AIzaSyC5crwUZGFDLMjz6Xo642Zrqexg5A8ExWI",
+  authDomain: "gs-mcq-quiz.firebaseapp.com",
+  projectId: "gs-mcq-quiz",
+  messagingSenderId: "748571676937",
+  appId: "1:748571676937:web:a0f108d0db3be40a27c3d8",
+  measurementId: "G-MJJTCKEYE3"
 };
-
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
+const db = firebase.firestore();
+const ADMIN_EMAIL = "ansarifaheembmn@gmail.com";
+let currentTest = null;
+let questionCount = 0;
 
-let confirmationResult = null;
-let recaptchaVerifier = null;
-let studentName = "";
+function msg(t){document.getElementById('message').textContent=t}
+function show(id){['registerView','studentView','quizView','adminLoginView','adminView'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function isAdminUser(user){return !!user && (user.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-const data = [
-{
-q:"भारतीय संविधान कब लागू हुआ?",
-o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],
-a:1
-},
-{
-q:"संविधान सभा के अध्यक्ष कौन थे?",
-o:["डॉ. भीमराव अंबेडकर","जवाहरलाल नेहरू","डॉ. राजेंद्र प्रसाद","सरदार पटेल"],
-a:2
-},
-{
-q:"भारत के संविधान में मौलिक अधिकार किस भाग में हैं?",
-o:["भाग I","भाग II","भाग III","भाग IV"],
-a:2
-},
-{
-q:"भारत के प्रथम प्रधानमंत्री कौन थे?",
-o:["महात्मा गांधी","जवाहरलाल नेहरू","राजेंद्र प्रसाद","लाल बहादुर शास्त्री"],
-a:1
-},
-{
-q:"भारत का राष्ट्रीय पशु कौन है?",
-o:["शेर","हाथी","बाघ","तेंदुआ"],
-a:2
+async function registerStudent(){
+  const name=document.getElementById('studentName').value.trim();
+  const phone=document.getElementById('studentPhone').value.trim();
+  if(name.length<2){alert('अपना पूरा नाम लिखें।');return}
+  if(!/^[0-9]{10}$/.test(phone)){alert('10 अंकों का मोबाइल नंबर लिखें।');return}
+  try{
+    let user=auth.currentUser;
+    if(!user) user=(await auth.signInAnonymously()).user;
+    await db.collection('students').doc(user.uid).set({uid:user.uid,name,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    localStorage.setItem('sultaniStudentName',name);
+    await loadStudent();
+  }catch(e){alert('रजिस्ट्रेशन नहीं हुआ: '+e.message)}
 }
-];
-
-function showMessage(msg){
-document.getElementById("message").innerText = msg;
+async function loadStudent(){
+  const user=auth.currentUser;if(!user)return;
+  const snap=await db.collection('students').doc(user.uid).get();
+  if(!snap.exists){show('registerView');return}
+  const s=snap.data();document.getElementById('studentWelcome').textContent='स्वागत है, '+s.name;
+  show('studentView');await loadPublishedTests();await loadMyResults();
 }
-
-// SEND OTP
-
-async function sendOTP(){
-
-const name = document.getElementById("studentName").value.trim();
-const phone = document.getElementById("phone").value.trim();
-
-if(name.length < 2){
-showMessage("कृपया अपना पूरा नाम लिखें।");
-return;
+async function loadPublishedTests(){
+  const box=document.getElementById('studentTests');box.innerHTML='लोड हो रहा है...';
+  try{
+    const snap=await db.collection('tests').where('published','==',true).get();
+    if(snap.empty){box.innerHTML='<p class="muted">अभी कोई टेस्ट उपलब्ध नहीं है।</p>';return}
+    box.innerHTML='';
+    snap.forEach(doc=>{const t=doc.data();const div=document.createElement('div');div.className='testrow';div.innerHTML='<div><b>'+escapeHtml(t.title)+'</b><div class="small">'+escapeHtml(t.subject||'')+' · '+(t.questions||[]).length+' सवाल</div></div><button>Start Test</button>';div.querySelector('button').onclick=()=>startTest(doc.id,t);box.appendChild(div)});
+  }catch(e){box.textContent='टेस्ट लोड नहीं हुए: '+e.message}
 }
-
-if(!/^[0-9]{10}$/.test(phone)){
-showMessage("सही 10 अंकों का मोबाइल नंबर लिखें।");
-return;
+async function loadMyResults(){
+  const u=auth.currentUser;const box=document.getElementById('myResults');
+  try{const snap=await db.collection('results').where('uid','==',u.uid).get();
+    if(snap.empty){box.textContent='अभी आपने कोई टेस्ट नहीं दिया।';return}
+    box.innerHTML='';snap.forEach(d=>{const r=d.data();const p=document.createElement('p');p.textContent=r.testTitle+': '+r.score+'/'+r.total;box.appendChild(p)});
+  }catch(e){box.textContent='परिणाम लोड नहीं हुए: '+e.message}
 }
-
-studentName = name;
-
-const btn = document.getElementById("sendBtn");
-btn.disabled = true;
-showMessage("OTP भेजा जा रहा है...");
-
-try{
-
-if(!recaptchaVerifier){
-
-recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-"recaptcha-container",
-{size:"normal"}
-);
-
+function startTest(id,t){
+  currentTest={id,...t};document.getElementById('quizTitle').textContent=t.title;
+  const box=document.getElementById('quizQuestions');box.innerHTML='';
+  (t.questions||[]).forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qbox';
+    let h='<b>'+(i+1)+'. '+escapeHtml(q.question)+'</b>';
+    (q.options||[]).forEach((o,j)=>{h+='<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+escapeHtml(o)+'</label>'});
+    d.innerHTML=h;box.appendChild(d);
+  });
+  show('quizView');
 }
-
-await recaptchaVerifier.render();
-
-confirmationResult = await auth.signInWithPhoneNumber(
-"+91" + phone,
-recaptchaVerifier
-);
-
-document.getElementById("otpSection").style.display = "block";
-
-showMessage("OTP भेज दिया गया है। अपना SMS चेक करें।");
-
-}catch(error){
-
-console.error(error);
-
-showMessage("OTP भेजने में समस्या: " + error.message);
-
-if(recaptchaVerifier){
-recaptchaVerifier.clear();
-recaptchaVerifier = null;
+async function submitTest(){
+  if(!currentTest)return;
+  const user=auth.currentUser;let score=0;const answers=[];
+  (currentTest.questions||[]).forEach((q,i)=>{
+    const chosen=document.querySelector('input[name="q'+i+'"]:checked');
+    const val=chosen?Number(chosen.value):-1;answers.push(val);if(val===Number(q.answer))score++;
+  });
+  try{
+    await db.collection('results').add({uid:user.uid,testId:currentTest.id,testTitle:currentTest.title,score,total:currentTest.questions.length,answers,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert('आपका परिणाम: '+score+'/'+currentTest.questions.length);
+    currentTest=null;await loadStudent();
+  }catch(e){alert('Result सेव नहीं हुआ: '+e.message)}
 }
+function backToTests(){currentTest=null;show('studentView')}
+async function studentLogout(){try{await auth.signOut();show('registerView')}catch(e){alert(e.message)}}
 
-document.getElementById("recaptcha-container").innerHTML = "";
-
-}finally{
-
-btn.disabled = false;
-
+async function adminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){alert('यह Admin ईमेल अधिकृत नहीं है।');return}
+  try{const cred=await auth.signInWithEmailAndPassword(email,password);if(!isAdminUser(cred.user)){await auth.signOut();throw new Error('Admin access नहीं मिला')}await loadAdmin()}
+  catch(e){alert('Admin Login नहीं हुआ: '+e.message)}
 }
-
+async function loadAdmin(){show('adminView');await Promise.all([loadAdminTests(),loadAdminStudents(),loadAdminResults()])}
+async function adminLogout(){await auth.signOut();show('adminLoginView')}
+function addQuestionEditor(){
+  questionCount++;const n=questionCount;const box=document.getElementById('questionBuilder');
+  const d=document.createElement('div');d.className='qbox';d.dataset.question=n;
+  d.innerHTML='<b>सवाल '+n+'</b><textarea class="questionText" placeholder="सवाल लिखें"></textarea>'+
+    '<input class="opt" placeholder="विकल्प A"><input class="opt" placeholder="विकल्प B"><input class="opt" placeholder="विकल्प C"><input class="opt" placeholder="विकल्प D">'+
+    '<label>सही जवाब</label><select class="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><button class="danger" type="button">यह सवाल हटाएँ</button>';
+  d.querySelector('button').onclick=()=>d.remove();box.appendChild(d);
 }
-
-// VERIFY OTP
-
-async function verifyOTP(){
-
-const code = document.getElementById("otp").value.trim();
-
-if(!/^[0-9]{6}$/.test(code)){
-showMessage("कृपया 6 अंकों का OTP लिखें।");
-return;
+async function publishTest(){
+  const title=document.getElementById('newTestTitle').value.trim();
+  const subject=document.getElementById('newTestSubject').value;
+  const editors=[...document.querySelectorAll('#questionBuilder .qbox')];
+  const questions=[];
+  for(const e of editors){
+    const question=e.querySelector('.questionText').value.trim();
+    const options=[...e.querySelectorAll('.opt')].map(x=>x.value.trim());
+    if(!question||options.some(x=>!x)){alert('हर सवाल और उसके चारों विकल्प भरें।');return}
+    questions.push({question,options,answer:Number(e.querySelector('.correct').value)});
+  }
+  if(!title){alert('टेस्ट का नाम लिखें।');return}
+  if(!questions.length){alert('कम से कम एक सवाल जोड़ें।');return}
+  try{
+    await db.collection('tests').add({title,subject,questions,published:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert('टेस्ट Publish हो गया।');document.getElementById('newTestTitle').value='';document.getElementById('questionBuilder').innerHTML='';questionCount=0;await loadAdminTests();
+  }catch(e){alert('टेस्ट सेव नहीं हुआ: '+e.message)}
 }
-
-const btn = document.getElementById("verifyBtn");
-btn.disabled = true;
-
-showMessage("OTP सत्यापित किया जा रहा है...");
-
-try{
-
-await confirmationResult.confirm(code);
-
-document.getElementById("registration").style.display = "none";
-document.getElementById("otpSection").style.display = "none";
-
-document.getElementById("motivation").style.display = "block";
-
-showMessage("");
-
-}catch(error){
-
-console.error(error);
-showMessage("OTP गलत है या सत्यापन में समस्या हुई: " + error.message);
-
-}finally{
-
-btn.disabled = false;
-
+async function loadAdminTests(){
+  const box=document.getElementById('adminTests');box.innerHTML='';
+  try{const snap=await db.collection('tests').get();if(snap.empty){box.textContent='अभी कोई टेस्ट नहीं है।';return}
+    snap.forEach(doc=>{const t=doc.data();const d=document.createElement('div');d.className='testrow';d.innerHTML='<span><b>'+escapeHtml(t.title)+'</b><div class="small">'+escapeHtml(t.subject||'')+' · '+(t.questions||[]).length+' सवाल</div></span><button class="danger">Delete</button>';d.querySelector('button').onclick=()=>deleteTest(doc.id);box.appendChild(d)});
+  }catch(e){box.textContent='लोड नहीं हुआ: '+e.message}
+}
+async function deleteTest(id){if(!confirm('क्या यह टेस्ट हटाना चाहते हैं?'))return;try{await db.collection('tests').doc(id).delete();await loadAdminTests()}catch(e){alert(e.message)}}
+async function loadAdminStudents(){
+  const box=document.getElementById('adminStudents');box.innerHTML='';
+  try{
+    const [ss,rs]=await Promise.all([db.collection('students').get(),db.collection('results').get()]);
+    if(ss.empty){box.textContent='अभी कोई विद्यार्थी Register नहीं हुआ।';return}
+    const counts={};rs.forEach(r=>{const uid=r.data().uid;counts[uid]=(counts[uid]||0)+1});
+    ss.forEach(d=>{const s=d.data();const p=document.createElement('div');p.className='testrow';p.innerHTML='<span><b>'+escapeHtml(s.name)+'</b><div class="small">मोबाइल: '+escapeHtml(s.phone)+' · दिए टेस्ट: '+(counts[s.uid]||0)+'</div></span>';box.appendChild(p)});
+  }catch(e){box.textContent='विद्यार्थियों का डेटा नहीं खुला: '+e.message}
+}
+async function loadAdminResults(){
+  const box=document.getElementById('adminResults');box.innerHTML='';
+  try{const snap=await db.collection('results').get();if(snap.empty){box.textContent='अभी कोई Result नहीं है।';return}
+    snap.forEach(d=>{const r=d.data();const p=document.createElement('p');p.textContent=r.testTitle+' — '+r.score+'/'+r.total+' (Student ID: '+r.uid+')';box.appendChild(p)});
+  }catch(e){box.textContent='Results नहीं खुले: '+e.message}
 }
 
-}
-
-// READ FULL SPEECH TO ENABLE NEXT
-
-const speech = document.getElementById("speech");
-const nextBtn = document.getElementById("nextBtn");
-
-speech.addEventListener("scroll",function(){
-
-if(speech.scrollTop + speech.clientHeight >= speech.scrollHeight - 5){
-
-nextBtn.disabled = false;
-nextBtn.innerText = "🚀 अब टेस्ट शुरू करें";
-
-document.getElementById("readStatus").innerText =
-"🎉 बहुत खूब! आपने पूरी स्पीच पढ़ ली है।";
-
-}
-
+auth.onAuthStateChanged(async user=>{
+  if(location.search.includes('admin=1')){if(isAdminUser(user)){await loadAdmin()}else{show('adminLoginView')}return}
+  if(user && !user.isAnonymous && isAdminUser(user)){show('registerView');return}
+  if(user && user.isAnonymous){await loadStudent()}else{show('registerView')}
 });
-
-// START QUIZ
-
-function startQuiz(){
-
-document.getElementById("motivation").style.display = "none";
-document.getElementById("quiz").style.display = "block";
-
-document.getElementById("welcome").innerText =
-"शुभकामनाएँ " + studentName + "!";
-
-let html = "";
-
-data.forEach((q,i)=>{
-
-html += `<div class="question">
-<b>${i+1}. ${q.q}</b>`;
-
-q.o.forEach((op,j)=>{
-
-html += `<label class="option">
-<input type="radio" name="q${i}" value="${j}">
-${op}
-</label>`;
-
-});
-
-html += "</div>";
-
-});
-
-document.getElementById("questions").innerHTML = html;
-
-window.scrollTo(0,0);
-
-}
-
-// SUBMIT TEST
-
-function submitQuiz(){
-
-let score = 0;
-let html = "";
-
-data.forEach((q,i)=>{
-
-const v = document.querySelector(
-'input[name="q'+i+'"]:checked'
-);
-
-if(v && Number(v.value) === q.a){
-score++;
-}
-
-html += `<p>${i+1}. सही उत्तर: ${q.o[q.a]}</p>`;
-
-});
-
-document.getElementById("quiz").style.display = "none";
-document.getElementById("result").style.display = "block";
-
-document.getElementById("score").innerText =
-"आपके " + score + " / " + data.length + " अंक हैं";
-
-document.getElementById("answers").innerHTML = html;
-
-window.scrollTo(0,0);
-
-}
-
+if(location.search.includes('admin=1'))show('adminLoginView');
 </script>
-
 </body>
 </html>
-
